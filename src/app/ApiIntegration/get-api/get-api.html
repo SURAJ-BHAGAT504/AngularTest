@@ -1,0 +1,32 @@
+<div class="mt-2 p-2 bg-success text-white rounded">
+    <h1>Get Api</h1>
+</div>
+
+<app-alert [message]="'Wellcome to Post Api'" [alertType]="'alert alert-primary'"></app-alert>
+
+<app-my-button [btnClass]="'btn btn-primary'" [btnText]="'Button'" (onBtnClick)="click($event)"></app-my-button>
+
+<div class="row">
+    <div class="col-2">
+        <button class="btn btn-success" (click)="getAllUser()" style="margin-top: 20px;;">Get users</button>
+    </div>
+    <div class="col-3" style="margin-top: 20px;;">
+        <select class="form-select">
+            @for (item of userList; track $index) {
+                <option>{{item.name}}</option>
+            }
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-2">
+        <button class="btn btn-success" style="margin-top: 20px;;">Get customer</button>
+    </div>
+    <div class="col-3" style="margin-top: 20px;;">
+        <select class="form-select">
+            @for (item of customerList; track $index) {
+                <option>{{item.userName}}</option>
+            }
+        </select>
+    </div>
+</div>

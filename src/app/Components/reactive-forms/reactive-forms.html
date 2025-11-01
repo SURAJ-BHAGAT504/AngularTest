@@ -1,0 +1,68 @@
+<div class="mt-2 p-2 bg-secondary text-white rounded">
+    <h1>Reactive Form</h1>
+    <h4>Using ngModel</h4>
+</div>
+
+<form class="row g-3" [formGroup]="studentForm">
+    <div class="col-md-4">
+        <label class="form-label">First name</label>
+        <input type="text" formControlName="firstName" class="form-control">
+        <div class="text-danger">
+            @if(studentForm.controls['firstName'].touched && studentForm.controls['firstName'].errors?.['required']){
+                <span>This is required</span>
+            }
+            @else if (studentForm.controls['firstName'].touched && studentForm.controls['firstName'].errors?.['minlength']) {}
+            <span>Minimum 3 characters</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Last name</label>
+        <input type="text" formControlName="lastName" class="form-control">
+    </div>
+    <div class="col-md-4">
+        <label for="validationCustomUsername" class="form-label">Username</label>
+        <div class="input-group">
+            <span class="input-group-text">@</span>
+            <input type="text" formControlName="userName" class="form-control">
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">City</label>
+        <input type="text" formControlName="city" class="form-control">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">State</label>
+        <select class="form-select" formControlName="state">
+            <option>Choose...</option>
+            <option>Noida</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Namsai</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Zip</label>
+        <input type="text" formControlName="zipCode" class="form-control">
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input class="form-check-input" formControlName="isAcceptTerms" type="checkbox">
+            <label class="form-check-label" for="invalidCheck">
+                Agree to terms and conditions
+            </label>
+            <div class="invalid-feedback">
+                You must agree before submitting.
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" type="button" style="margin: 10px;">Reset form</button>
+        <button class="btn btn-primary" type="submit" (click)="onSubmit()">Submit form</button>
+    </div>
+</form>
+
+<div>
+    <div class="col-4">
+        {{formValue | json}}
+    </div>
+</div>

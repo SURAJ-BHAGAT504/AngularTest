@@ -1,0 +1,47 @@
+<div class="row">
+    <div class="col-4">
+        one way databinding from .ts to .html
+    </div>
+    <div class="col-4">
+        
+    </div>
+    <div class="col-4">
+        
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-4">
+        <div class="row">
+            <div class="col-4 bg-success">
+                Interpolation
+                {{CourseName}}
+                <input type="text" value="{{CourseName}}" placeholder="Enter Text"/>
+                <input type="{{InputType}}"/>
+            </div>
+        </div>
+        <div class="col-4">
+            Property Binding
+            <div [class]="MyClassName">
+                Danger
+            </div>
+            <input type="text" [value]="CourseName"/>
+            <input [type]="InputType"/>
+        </div>
+    </div>
+    <div class="col-4">
+        <button class="btn btn-primary" (click)="ShowAlert('Wellcome')">Click</button>
+        <span (click)="ShowAlert('This is from Span')">Click</span>
+        <button class="btn btn-primary" (click)="ChangeCourseName()">Change Course</button>
+    </div>
+    <div class="col-4">
+        <input type="text" [(ngModel)]="CourseName"/>
+        <select [(ngModel)]="StateName">
+            <option value="select">select</option>
+            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar">Bihar</option>
+        </select>
+        <input type="checkbox" [(ngModel)]="IsIndian"/>
+    </div>
+</div>

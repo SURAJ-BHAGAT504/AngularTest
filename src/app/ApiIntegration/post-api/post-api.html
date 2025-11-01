@@ -1,0 +1,31 @@
+<div class="mt-2 p-2 bg-success text-white rounded">
+    <h1>Post Api</h1>
+</div>
+
+<div class="col-4" style="margin-top: 15px;;">
+    <div class="card">
+        <div class="card-header bg-secondary text-white">
+            New Department
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <label>Department Name</label>
+                    <input type="text" [(ngModel)]="deptObj.departmentName" class="form-control" placeholder="Enter department"/>
+                </div>
+                <div class="col-12">
+                    <label>Department Logo</label>
+                    <input type="text" [(ngModel)]="deptObj.departmentLogo" class="form-control" placeholder="Enter department"/>
+                </div>
+            </div>
+            <div class="row pt-3">
+                <div class="col-6 text-center">
+                    <button class="btn btn-primary">Reset</button>
+                </div>
+                <div class="col-6 text-center">
+                    <button class="btn btn-primary" (click)="onSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

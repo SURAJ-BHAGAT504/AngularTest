@@ -1,0 +1,100 @@
+<div class="mt-2 p-2 bg-secondary text-white rounded">
+    <h1>Structural Directive</h1>
+    <p>*ngIf, *ngFor</p>
+    <button class="btn btn-primary" (click)="navigateToAtribute()">Go to Atribute Directive</button>
+</div>
+<div class="row pt-3">
+    <div class="col-3">
+        <div *ngIf="IsDiv1Visible" class="bg-danger p-3 text-center">
+            <h4>Div-1</h4>
+        </div>
+    </div>
+    <div class="col-3">
+        <div *ngIf="IsDiv2Visible" class="bg-success p-3 text-center">
+            <h4>Div-2</h4>
+        </div>
+    </div>
+    <div class="col-3">
+        <div *ngIf="num1 == num2" class="bg-danger p-3 text-center">
+            <h4>Div-3</h4>
+        </div>
+    </div>
+    <div class="col-3">
+        <div *ngIf="SelectedState == 'India'" class="bg-primary p-3 text-center">
+            <h4>Div-4</h4>
+        </div>
+    </div>
+</div>
+<div class="row pt-3">
+    <div class="col-3 text-center">
+        <button class="btn btn-danger" (click)="HideDiv1()">Hide</button>
+        <button class="btn btn-success mx-2" (click)="ShowDiv1()">Show</button>
+    </div>
+    <div class="col-3 text-center">
+        <button class="btn btn-danger" (click)="ToggleDiv2()">Toggle</button>
+    </div>
+    <div class="col-3 text-center">
+        <input type="text" [(ngModel)]="num1" style="margin-bottom: 5px;" placeholder="Num 1" class="width]-50" />
+        <input type="text" [(ngModel)]="num2" placeholder="Num 2" class="width-50" />
+    </div>
+    <div class="col-3 text-center">
+        <div style="display: flex; align-items: center;">
+            <input type="checkbox" style="margin-right: 50px;" [(ngModel)]="IsActive" placeholder="Num 1"
+                class="width]-50" />
+            <select [(ngModel)]="SelectedState">
+                <option>select</option>
+                <option>India</option>
+                <option>USA</option>
+                <option>Russia</option>
+                <option>Dubai</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-3">
+        <ul>
+            <li *ngFor="let city of CityArray">{{city}}</li>
+        </ul>
+    </div>
+    <div class="col-3">
+        <div *ngFor="let CityName of CityArray">{{CityName}}</div>
+    </div>
+    <div class="col-3">
+        <select>
+            <option *ngFor="let cityName of CityArray">{{cityName}}</option>
+        </select>
+    </div>
+    <div class="col-3">
+        <select>
+            <option *ngFor="let stu of StudentList" value="{{stu.stuId}}">{{stu.name}}</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-5">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sl No.</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Active Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let stu of StudentList">
+                    <td>{{stu.stuId}}</td>
+                    <td>{{stu.name}}</td>
+                    <td>{{stu.city}}</td>
+                    <td>
+                        <span *ngIf="stu.isActive">Active</span>
+                        <span *ngIf="!stu.isActive">In Active</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

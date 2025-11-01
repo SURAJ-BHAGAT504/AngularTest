@@ -1,0 +1,73 @@
+<div class="mt-2 p-2 bg-secondary text-white rounded">
+    <h4>Pipe in Angular</h4>
+    <h3>Default Pipe and Coustom Pipe</h3>
+</div>
+
+<h1>Default Pipes</h1>
+<hr>
+
+<div class="row">
+    <div class="col-3">
+        Original value - {{firstname}}
+        <br />
+        After Pipe - {{firstname | uppercase}}
+    </div>
+    <div class="col-3">
+        Original value - {{lastName}}
+        <br />
+        After Pipe - {{lastName | lowercase}}
+    </div>
+    <div class="col-3">
+        Original value - {{firstname}}
+        <br />
+        After Pipe -  {{firstname | titlecase}}
+    </div>
+    <div class="col-3">
+        Original value - {{currentDate}}
+        <br />
+        After Pipe - {{currentDate | date}}
+    </div>
+    <hr>
+    <div class="col-3">
+        Original value - {{currentDate}}
+        <br />
+        After Pipe - {{currentDate | date:'dd-mm-yy'}}
+    </div>
+    <div class="col-3">
+        Original value -{{student}}
+        <br />
+        After Pipe - {{student | json}}
+    </div>
+    <div class="col-3">
+        Original value - {{CurrentTime}}
+        <br />
+        After Pipe - {{CurrentTime | async | date:'hh:mm:ss'}}
+    </div>
+</div>
+
+<hr>
+<h1>Coustom Pipe</h1>
+<hr>
+
+<div class="row">
+    <div class="col-3">
+        Original value - {{student1.city}}
+        <br />
+        After Pipe - {{student1.city | customPipe}}
+    </div>
+    <div class="col-3">
+        Original value - 
+        <br />
+        After Pipe - 
+    </div>
+    <div class="col-3">
+        Original value - 
+        <br />
+        After Pipe - 
+    </div>
+    <div class="col-3">
+        Original value - 
+        <br />
+        After Pipe - 
+    </div>
+</div>
